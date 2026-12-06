@@ -7,20 +7,20 @@ commit: 66b157a
 paper: Robust Real-time LiDAR-inertial Initialization
 languages: C++, Python (plotting), MATLAB (plotting)
 ros: ROS 1 Melodic
-upstream_docker: Dockerfile works (env only: ros:melodic + PCL + ceres 2.0.0 + livox_ros_driver; does not build LI-Init itself)
+upstream_docker: "Dockerfile works (env only: ros:melodic + PCL + ceres 2.0.0 + livox_ros_driver; does not build LI-Init itself)"
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/demo/run_demo.sh, docker/demo/li_init_demo.launch
 base_image: osrr/hku-mars__lidar_imu_init:upstream (built from docker/Dockerfile, FROM ros:melodic)
-gpu_required: no
+gpu_required: "no"
 data: downloaded authors' test bag avia_500ms_indoor.bag (212 MB, Google Drive; also tested avia_100ms_indoor.bag 235 MB)
 demo: plays the authors' Avia bag with an injected IMU delay into li_init (headless), checks estimated time lag and extrinsic rotation, then 10 s FAST-LIO refinement
 run_command: docker build -t osrr/hku-mars__lidar_imu_init:upstream docker/ && docker build -f docker/Dockerfile.demo -t osrr/hku-mars__lidar_imu_init:demo . && docker run --rm --name osrr_liinit -v $PWD/bags:/data osrr/hku-mars__lidar_imu_init:demo
 result: success
-result_detail: avia_500ms bag: time lag -0.5015 s (injected 500 ms), init rotation (-0.75,-0.11,0.80) deg; avia_100ms bag: -0.1015 s; init + refinement results written; PASS
+result_detail: "avia_500ms bag: time lag -0.5015 s (injected 500 ms), init rotation (-0.75,-0.11,0.80) deg; avia_100ms bag: -0.1015 s; init + refinement results written; PASS"
 fixes: built LI-Init on top of upstream env image; published bags are unindexed -> rosbag reindex in demo; headless launch with bag topics (/livox/imu/async) and mean_acc_norm=1; online_refine_time 20->10 s so refinement finishes within 38 s bag; wget instead of curl (not in image)
 image_size: 3.26 GB (demo), 3.08 GB (upstream)
 build_minutes: 20
 work_minutes: 60
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
