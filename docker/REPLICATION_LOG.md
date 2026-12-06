@@ -73,7 +73,8 @@ Each run takes about 47 s plus the download.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/hku-mars__LiDAR_IMU_Init
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/hku-mars__LiDAR_IMU_Init.git
+cd hku-mars__LiDAR_IMU_Init
 docker build --progress=plain -t osrr/hku-mars__lidar_imu_init:upstream docker/
 docker build --progress=plain -f docker/Dockerfile.demo -t osrr/hku-mars__lidar_imu_init:demo .
 docker run --rm --name osrr_liinit -v $PWD/bags:/data osrr/hku-mars__lidar_imu_init:demo
